@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RETRO COUNTRY · home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0b0b10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', 'Courier New', monospace;
+      padding: 16px;
+      background-image: repeating-linear-gradient(0deg, rgba(0,0,0,.6) 0 1px, transparent 1px 3px);
+      background-blend-mode: multiply;
+      image-rendering: pixelated;
+    }
+
+    .home-card {
+      max-width: 900px;
+      width: 100%;
+      background: #161a26;
+      border: 4px solid #ffd24a;
+      outline: 4px solid #000;
+      box-shadow: 0 12px 0 #000, 0 0 0 2px #7a3b12 inset;
+      padding: 32px 24px;
+      color: #e8e4d8;
+      text-align: center;
+      position: relative;
+    }
+
+    .home-card::before {
+      content: '';
+      position: absolute;
+      top: 8px; left: 8px;
+      width: 16px; height: 16px;
+      border-top: 4px solid #ffd24a;
+      border-left: 4px solid #ffd24a;
+    }
+    .home-card::after {
+      content: '';
+      position: absolute;
+      bottom: 8px; right: 8px;
+      width: 16px; height: 16px;
+      border-bottom: 4px solid #ffd24a;
+      border-right: 4px solid #ffd24a;
+    }
+
+    .game-title {
+      font-size: clamp(28px, 10vw, 56px);
+      color: #ffd24a;
+      text-shadow: 6px 6px 0 #7a3b12, 2px 2px 0 #000;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .subhead {
+      font-size: clamp(10px, 3vw, 14px);
+      color: #9aa3b2;
+      text-shadow: 2px 2px 0 #000;
+      margin-bottom: 32px;
+      letter-spacing: 1px;
+      border-bottom: 2px dashed #2a2f3a;
+      padding-bottom: 16px;
+    }
+
+    .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin: 24px 0 32px;
+    }
+    .info-item {
+      background: #0f121b;
+      border: 3px solid #2a2f3a;
+      outline: 2px solid #000;
+      padding: 12px 16px;
+      flex: 1 1 200px;
+      min-width: 150px;
+      box-shadow: 0 4px 0 #000;
+      font-size: 10px;
+      line-height: 1.9;
+      color: #b9c2d4;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .info-item .icon {
+      font-size: 24px;
+      color: #ffd24a;
+      text-shadow: 2px 2px 0 #000;
+      line-height: 1;
+      flex-shrink: 0;
+      width: 30px;
+      text-align: center;
+    }
+    .info-item strong { color: #ffd24a; display: block; font-size: 12px; margin-bottom: 4px; letter-spacing: 1px; }
+
+    .controls-box {
+      background: #0d1019;
+      border: 2px solid #3a3f4e;
+      outline: 2px solid #000;
+      padding: 20px 16px;
+      margin: 24px 0 32px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,.8), 0 4px 0 #000;
+    }
+    .controls-box h3 {
+      font-size: 14px;
+      color: #ffd24a;
+      text-shadow: 2px 2px 0 #000;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+    .keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; font-size: 10px; color: #cbd2e0; }
+    .key-group { display: flex; align-items: center; gap: 8px; }
+    .kbd {
+      display: inline-block;
+      background: #1a1d26;
+      border: 2px solid #5b6270;
+      outline: 2px solid #000;
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: #ffd24a;
+      font-size: 10px;
+      box-shadow: 0 3px 0 #000;
+      min-width: 40px;
+      text-align: center;
+    }
+    .key-desc { color: #b0b7c8; text-shadow: 1px 1px 0 #000; }
+
+    /* ── VERSION PICKER ── */
+    .version-box {
+      background: #0d1019;
+      border: 2px solid #3a3f4e;
+      outline: 2px solid #000;
+      padding: 18px 16px;
+      margin: 8px 0 28px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,.8), 0 4px 0 #000;
+    }
+    .version-box h3 {
+      font-size: 12px;
+      color: #ffd24a;
+      text-shadow: 2px 2px 0 #000;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+    .version-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .ver {
+      font-family: 'Press Start 2P', monospace;
+      background: #1a1d26;
+      color: #cbd2e0;
+      border: 2px solid #2a2f3a;
+      outline: 2px solid #000;
+      padding: 10px 12px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      box-shadow: 0 3px 0 #000;
+      transition: all .05s linear;
+      text-align: center;
+      min-width: 82px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ver i { font-size: 9px; color: #8f96a5; }
+    .ver:hover, .ver:focus {
+      background: #2a2f3a;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #000;
+    }
+    .ver:hover i, .ver:focus i { color: #ffd24a; }
+    .ver:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+    .ver.latest {
+      background: #ffd24a;
+      color: #1a1d26;
+      border-color: #7a3b12;
+      box-shadow: 0 3px 0 #000, 0 0 0 2px #ffd24a inset;
+      text-shadow: 1px 1px 0 #e6b800;
+      position: relative;
+    }
+    .ver.latest i { color: #7a3b12; }
+    .ver.latest::after {
+      content: 'NEW';
+      position: absolute;
+      top: -10px;
+      right: -8px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 6px;
+      padding: 2px 4px;
+      border: 2px solid #000;
+      text-shadow: none;
+      letter-spacing: 0;
+    }
+    .ver.latest:hover { background: #ffe066; }
+
+    /* ── BUTTONS ── */
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .btn {
+      font-family: 'Press Start 2P', monospace;
+      background: #ffd24a;
+      color: #1a1d26;
+      border: 4px solid #7a3b12;
+      outline: 2px solid #000;
+      padding: 16px 24px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #000, 0 0 0 2px #ffd24a inset;
+      transition: all .05s linear;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 220px;
+      font-weight: bold;
+      text-shadow: 2px 2px 0 #e6b800;
+    }
+    .btn i { font-size: 14px; }
+    .btn:hover, .btn:focus { background: #ffe066; transform: translateY(-2px); box-shadow: 0 10px 0 #000, 0 0 0 2px #ffd24a inset; }
+    .btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #000, 0 0 0 2px #ffd24a inset; }
+    .btn-secondary {
+      background: #2a2f3a;
+      color: #e8e4d8;
+      border-color: #5b6270;
+      box-shadow: 0 8px 0 #000, 0 0 0 2px #5b6270 inset;
+      text-shadow: 2px 2px 0 #000;
+    }
+    .btn-secondary i { color: #ffd24a; }
+    .btn-secondary:hover, .btn-secondary:focus { background: #3e4452; box-shadow: 0 10px 0 #000, 0 0 0 2px #8f96a5 inset; }
+
+    .footer-note {
+      margin-top: 40px;
+      font-size: 8px;
+      color: #7a8292;
+      text-shadow: 1px 1px 0 #000;
+      letter-spacing: .5px;
+      line-height: 2;
+      border-top: 2px solid #2a2f3a;
+      padding-top: 20px;
+    }
+    .footer-note i { color: #ffd24a; margin-right: 6px; }
+
+    @keyframes softPulse { 0%{opacity:1} 50%{opacity:.85} 100%{opacity:1} }
+    .pulse { animation: softPulse 2s infinite; }
+
+    @media (max-width: 600px) {
+      .home-card { padding: 20px 12px; }
+      .btn { font-size: 12px; padding: 14px 16px; min-width: 180px; }
+      .btn i { font-size: 12px; }
+      .info-item { font-size: 8px; padding: 10px; }
+      .info-item .icon { font-size: 20px; width: 24px; }
+      .keys { font-size: 8px; gap: 8px 12px; }
+      .kbd { font-size: 8px; padding: 2px 6px; min-width: 30px; }
+      .ver { font-size: 8px; padding: 8px 10px; min-width: 68px; }
+      .ver i { font-size: 8px; }
+    }
+    @media (max-width: 400px) {
+      .home-card { border-width: 3px; padding: 16px 8px; }
+      .btn { font-size: 10px; min-width: 140px; padding: 12px 10px; }
+      .btn i { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="home-card">
+    <div class="game-title">RETRO COUNTRY</div>
+    <div class="subhead">TWENTY CITIES · ONE WORLD · CHUNKS LOAD AS YOU DRIVE</div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="icon"><i class="fa-solid fa-earth-americas"></i></span>
+        <div><strong>OPEN WORLD</strong> 120×80 blocks, 20 cities, biomes from sea to snow</div>
+      </div>
+      <div class="info-item">
+        <span class="icon"><i class="fa-solid fa-car-side"></i></span>
+        <div><strong>DRIVE &amp; EXPLORE</strong> Cars, boats, trains, planes, and curved highways</div>
+      </div>
+      <div class="info-item">
+        <span class="icon"><i class="fa-solid fa-city"></i></span>
+        <div><strong>LIVING CITIES</strong> Shops, clubs, gyms, apartments, and landmarks</div>
+      </div>
+      <div class="info-item">
+        <span class="icon"><i class="fa-solid fa-gamepad"></i></span>
+        <div><strong>TOUCH &amp; KEYBOARD</strong> Analog stick on mobile, WASD on desktop</div>
+      </div>
+    </div>
+
+    <div class="controls-box">
+      <h3><i class="fa-solid fa-sliders" style="margin-right:8px;"></i>CONTROLS</h3>
+      <div class="keys">
+        <div class="key-group"><span class="kbd">W A S D</span><span class="key-desc">drive / move</span></div>
+        <div class="key-group"><span class="kbd">SPACE</span><span class="key-desc">handbrake</span></div>
+        <div class="key-group"><span class="kbd">E</span><span class="key-desc">enter / exit / interact</span></div>
+        <div class="key-group"><span class="kbd">SHIFT</span><span class="key-desc">sprint / NOS</span></div>
+        <div class="key-group"><span class="kbd">M</span><span class="key-desc">world map</span></div>
+        <div class="key-group"><span class="kbd">F</span><span class="key-desc">fire</span></div>
+        <div class="key-group"><span class="kbd">R / T</span><span class="key-desc">eat / drink</span></div>
+        <div class="key-group"><span class="kbd">B</span><span class="key-desc">bag</span></div>
+        <div class="key-group"><span class="kbd">+ / -</span><span class="key-desc">zoom</span></div>
+      </div>
+      <div style="margin-top:16px;font-size:8px;color:#8f96a5;text-shadow:1px 1px #000;">
+        <i class="fa-solid fa-mobile-screen-button" style="margin-right:6px;"></i>
+        ON MOBILE: LEFT STICK = MOVE / GAS · RIGHT BUTTONS = ACTIONS / STEER
+      </div>
+    </div>
+
+    <!-- ── VERSION PICKER ── -->
+    <div class="version-box">
+      <h3><i class="fa-solid fa-clock-rotate-left" style="margin-right:8px;"></i>VERSION HISTORY</h3>
+      <div class="version-grid">
+        <a href="indexg21.html" class="ver latest"><i class="fa-solid fa-star"></i>g21</a>
+        <a href="indexg20.html" class="ver">g20</a>
+        <a href="indexg19.html" class="ver">g19</a>
+        <a href="indexg17.html" class="ver">g17</a>
+        <a href="indexg16.html" class="ver">g16</a>
+        <a href="indexg13.html" class="ver">g13</a>
+        <a href="indexg12.html" class="ver">g12</a>
+      </div>
+      <div style="margin-top:12px;font-size:7px;color:#7a8292;text-shadow:1px 1px #000;">
+        g21 = current build · older versions kept for reference
+      </div>
+    </div>
+
+    <div class="button-row">
+      <a href="indexg21.html" class="btn pulse" id="playBtn"><i class="fa-solid fa-play"></i>PLAY NOW</a>
+      <a href="#" class="btn btn-secondary" id="aboutBtn"><i class="fa-solid fa-circle-info"></i>ABOUT</a>
+    </div>
+
+    <div class="footer-note">
+      <span><i class="fa-solid fa-bolt"></i>NO DOWNLOAD · RUNS IN BROWSER · SAVES TO LOCALSTORAGE</span><br>
+      <span style="color:#5b6270;">© RETRO COUNTRY · made for Netlify</span>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('aboutBtn').addEventListener('click', function (e) {
+      e.preventDefault();
+      alert('RETRO COUNTRY · top-down sandbox.\n\nChunk-loaded world with 20 cities, shops, vehicles, and a living economy.\n\nBuilt with pure HTML5 Canvas — no install required.');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retro Country</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14213d;--road:#2b303a;--sign:#17663f;--line:#ffd24a;--paper:#f3efe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--paper);font:17px/1.55 Barlow,system-ui,sans-serif}
+main,header{max-width:680px;margin:0 auto;padding:0 18px}
+header{padding-top:40px;text-align:center}
+h1{font:clamp(26px,9vw,54px)/1.35 "Press Start 2P",monospace;color:var(--line);text-shadow:4px 4px #7a3b12;margin:0 0 14px}
+h2{font:14px/1.6 "Press Start 2P",monospace;margin:44px 0 14px}
+a{color:var(--line)}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.play{display:block;margin:22px 0;padding:20px;background:var(--sign);color:#fff;text-decoration:none;border:4px solid #fff;border-radius:12px;outline:4px solid var(--sign);font:18px "Press Start 2P",monospace}
+.play:active{transform:translateY(3px)}
+img{display:block;width:100%;image-rendering:pixelated;border:4px solid #000;border-radius:6px}
+dl{margin:0}dt{font-weight:600;color:var(--line);margin-top:14px}dd{margin:0}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center}
+kbd{justify-self:start;font:9px "Press Start 2P",monospace;background:var(--road);border:2px solid #000;box-shadow:0 3px #000;border-radius:5px;padding:7px}
+/* version history drawn as a road, newest first */
+ol{list-style:none;margin:0;padding:6px 0;position:relative}
+ol::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--road)}
+ol::after{content:"";position:absolute;left:9px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(var(--line) 0 12px,transparent 12px 24px)}
+li{padding:8px 0 8px 40px}
+li a{display:inline-block;min-width:52px;font:12px "Press Start 2P",monospace}
+footer{text-align:center;font-size:14px;opacity:.75;padding:40px 18px}
+</style>
+</head>
+<body>
+<header>
+  <h1>RETRO COUNTRY</h1>
+  <p>A top-down open world of twenty cities. Drive it, work it, buy into it, or get chased across it. Runs in your browser.</p>
+  <a class="play" href="indexg33.html">PLAY NOW</a>
+  <img src="world_design_full.png" alt="Map of the Retro Country world" onerror="this.remove()">
+</header>
+<main>
+  <h2>What you can do</h2>
+  <dl>
+    <dt>Travel</dt><dd>Take cars, buses, boats, trains, planes and helicopters. Watch the lights and the speed limit.</dd>
+    <dt>Earn</dt><dd>Work shifts, drive taxi fares, run stalls, rent out homes, and renovate and sell houses.</dd>
+    <dt>Manage your money</dt><dd>Buy a phone, bank your cash, take a loan and keep up with your bills.</dd>
+    <dt>Stay out of trouble</dt><dd>Gang fights break out near apartment blocks, soldiers guard the polar base, and phones get stolen.</dd>
+    <dt>Live there</dt><dd>Eat, sleep, shop and dance through weekends and festivals.</dd>
+  </dl>
+
+  <h2>Keyboard controls</h2>
+  <div class="keys">
+    <kbd>WASD</kbd><span>Walk or drive (arrows work too)</span>
+    <kbd>E</kbd><span>Use, enter, talk, get in or out</span>
+    <kbd>SHIFT</kbd><span>Sprint, or NOS in a taxi</span>
+    <kbd>SPACE</kbd><span>Handbrake</span>
+    <kbd>F / X</kbd><span>Fire / throw a grenade</span>
+    <kbd>R / T / B</kbd><span>Eat / drink / open your bag</span>
+    <kbd>Q / G</kbd><span>Life boost / drop donuts</span>
+    <kbd>P</kbd><span>Phone, once you own one</span>
+    <kbd>M</kbd><span>World map</span>
+    <kbd>+ / −</kbd><span>Zoom</span>
+  </div>
+  <p>On a phone, use the on-screen stick and buttons. Tap the minimap for the world map.</p>
+
+  <h2>Versions</h2>
+  <ol reversed>
+    <li><a href="indexg33.html">g33</a> Weekends, traffic rules, ambulances (latest)</li>
+    <li><a href="indexg32.html">g32</a> Banks and phones</li>
+    <li><a href="indexg27.html">g27</a> Polar base, soldiers, grenades</li>
+    <li><a href="indexg26.html">g26</a></li>
+    <li><a href="indexg25.html">g25</a></li>
+    <li><a href="indexg24.html">g24</a></li>
+    <li><a href="indexg23.html">g23</a></li>
+    <li><a href="indexg21.html">g21</a></li>
+    <li><a href="indexg20.html">g20</a></li>
+    <li><a href="indexg19.html">g19</a></li>
+    <li><a href="indexg17.html">g17</a></li>
+    <li><a href="indexg16.html">g16</a></li>
+    <li><a href="indexg13.html">g13</a></li>
+    <li><a href="indexg12.html">g12</a></li>
+  </ol>
+</main>
+<footer>No download needed. Saves stay in this browser.</footer>
+</body>
+</html>
