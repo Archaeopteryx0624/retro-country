@@ -34,7 +34,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:40px 18px}
 <header>
   <h1>RETRO COUNTRY</h1>
   <p>A top-down open world of twenty cities. Drive it, work it, buy into it, or get chased across it. Runs in your browser.</p>
-  <a class="play" href="indexg33.html">PLAY NOW</a>
+  <a class="play" href="indexg43.html">PLAY NOW</a>
   <img src="world_design_full.png" alt="Map of the Retro Country world" onerror="this.remove()">
 </header>
 <main>
@@ -57,6 +57,7 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:40px 18px}
     <kbd>R / T / B</kbd><span>Eat / drink / open your bag</span>
     <kbd>Q / G</kbd><span>Life boost / drop donuts</span>
     <kbd>P</kbd><span>Phone, once you own one</span>
+    <kbd>C</kbd><span>Fish from a boat, or kick off on a pitch</span>
     <kbd>M</kbd><span>World map</span>
     <kbd>+ / −</kbd><span>Zoom</span>
   </div>
@@ -64,7 +65,18 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:40px 18px}
 
   <h2>Versions</h2>
   <ol reversed>
-    <li><a href="indexg33.html">g33</a> Weekends, traffic rules, ambulances (latest)</li>
+    <li><a href="indexg46.html">g46</a> Loaded new assets (latest)</li>
+    <li><a href="indexg43.html">g43</a> Bike art, full-width deadly trains ()</li>
+    <li><a href="indexg42.html">g42</a> Brands, the GRA, Exodus supercar</li>
+    <li><a href="indexg41.html">g41</a> Live world map</li>
+    <li><a href="indexg40.html">g40</a> Forests and development sites</li>
+    <li><a href="indexg39.html">g39</a> Work missions, tougher cars, new vehicles</li>
+    <li><a href="indexg38.html">g38</a> Water fixes</li>
+    <li><a href="indexg37.html">g37</a> Cars can sink</li>
+    <li><a href="indexg36.html">g36</a> Swimming and fuel cans</li>
+    <li><a href="indexg35.html">g35</a> Handset phone, bank interiors, riots</li>
+    <li><a href="indexg34.html">g34</a> School, friends, a dog, fishing, football</li>
+    <li><a href="indexg33.html">g33</a> Weekends, traffic rules, ambulances</li>
     <li><a href="indexg32.html">g32</a> Banks and phones</li>
     <li><a href="indexg27.html">g27</a> Polar base, soldiers, grenades</li>
     <li><a href="indexg26.html">g26</a></li>
@@ -81,5 +93,20 @@ footer{text-align:center;font-size:14px;opacity:.75;padding:40px 18px}
   </ol>
 </main>
 <footer>No download needed. Saves stay in this browser.</footer>
+<script>
+// A web page can't list its folder, so ask for indexg1.html to indexg99.html and keep the ones that exist.
+// The list written in the HTML stays if this can't run (for example when opened straight from phone storage).
+(async()=>{
+  const list=document.querySelector('ol');
+  const notes={43:'Bike art, full-width deadly trains',42:'Brands, the GRA, Exodus supercar',41:'Live world map',40:'Forests and development sites',39:'Work missions, tougher cars, new vehicles',38:'Water fixes',37:'Cars can sink',36:'Swimming and fuel cans',35:'Handset phone, bank interiors, riots',34:'School, friends, a dog, fishing, football',33:'Weekends, traffic rules, ambulances',32:'Banks and phones',27:'Polar base, soldiers, grenades'};
+  const found=(await Promise.all(Array.from({length:99},(_,i)=>{
+    const n=99-i;
+    return fetch(`indexg${n}.html`,{method:'HEAD',cache:'no-store'}).then(r=>r.ok?n:0,()=>0);
+  }))).filter(Boolean);
+  if(!found.length)return;
+  list.innerHTML=found.map((n,i)=>`<li><a href="indexg${n}.html">g${n}</a> ${notes[n]||''}${i?'':' (latest)'}</li>`).join('');
+  document.querySelector('.play').href=`indexg${found[0]}.html`;
+})();
+</script>
 </body>
 </html>
